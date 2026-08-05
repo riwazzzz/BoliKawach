@@ -1,4 +1,4 @@
-﻿RawRom,RawNep,NormNep,NormRom,Offensiveness,IsTaboo,Class,char_len,word_count
+RawRom,RawNep,NormNep,NormRom,Offensiveness,IsTaboo,Class,char_len,word_count
 Fashiii de,फाँसि दे,फाँसी दिनु,phasi dinu,2,0,Other,10,2
 Hali muhai,हाली मुहाली,हालीमुहाली,halimuhali,2,0,Other,10,2
 Khor,खोर,खोर,Khor,1,0,Other,4,1
@@ -103,7 +103,7 @@ bakbak,वकवक,बकबक,bakbak,2,0,Disability,6,1
 bakbas,बक्बास,बकवास,bakbas,2,0,Other,6,1
 bakhrale khayeko biruwa ra bahunle khayeko desh,बाख्राले खाएको बीरूवा र बाहूनले खाएको देश,बाख्राले खाएको बिरुवा र बाहुनले खाएको देश,bakhale khayeko biruwa ra bahunle khayeko desh,4,0,Race,47,7
 bakhri,वाख्री,बाख्री,bakhri,1,0,Animal,6,1
-balatkar,बलात्कार,बलात्कार,balatkar,1,0,Action,8,1
+balatkar,बलात्कार,बलात्कार,balatkar,5,1,Action,8,1
 balatkari,ब,बलात्कारी,balatkari,4,0,Other,9,1
 balatkari,बलत्कारी,बलात्कारी,balatkari,4,0,Other,9,1
 bali,वली,वली,bali,1,0,Religion,4,1
