@@ -19,9 +19,9 @@ app = FastAPI(title="BoliKawach", description="Offensive Nepali text detection A
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],   
-    allow_methods=["POST"],
-    allow_headers=["Content-Type"],
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 scorer = HybridScorer()   # loads model + lexicon once at startup, reused every request
