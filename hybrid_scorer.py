@@ -152,7 +152,7 @@ class HybridScorer:
             "classifier_confidence": clf_confidence,
         }
 
-    def score_comment(self, text, threshold=4):
+    def score_comment(self, text, threshold=3):
         words, bigrams = self._tokenize(text)
         if not words:
             return {"flagged": False, "max_score": 0, "trigger": None, "details": []}
