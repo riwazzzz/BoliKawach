@@ -20,11 +20,11 @@ Online harassment is rampant on Nepali Facebook, YouTube, and TikTok, but Englis
 
 BoliKawach was built with real people in mind, not just as a technical exercise.
 
-**Young people new to social media** : teenagers opening their first Facebook or Instagram account are immediately exposed to hate speech, slurs, and vulgar language they may not even recognize. BoliKawach flags these words in real time before they become normalized.
+**Young people new to social media**: teenagers opening their first Facebook or Instagram account are immediately exposed to hate speech, slurs, and vulgar language they may not even recognize. BoliKawach flags these words in real time before they become normalized.
 
-**Parents and older generations** : someone's parents scrolling Facebook may not know that a comment on their post contains a Nepali slang slur or a vulgar term. BoliKawach surfaces that context for people who aren't familiar with internet language.
+**Parents and older generations**: someone's parents scrolling Facebook may not know that a comment on their post contains a Nepali slang slur or a vulgar term. BoliKawach surfaces that context for people who aren't familiar with internet language.
 
-**People who don't speak the language** : Nepali social media is multilingual. If someone comments on your post in Romanized Nepali and you don't speak Nepali, you have no way of knowing if it's offensive. BoliKawach bridges that gap.
+**People who don't speak the language**: Nepali social media is multilingual. If someone comments on your post in Romanized Nepali and you don't speak Nepali, you have no way of knowing if it's offensive. BoliKawach bridges that gap.
 
 ## How it works
 
@@ -36,8 +36,8 @@ User types a comment
 Extension captures text
         ↓
 API scores each word using two methods:
-   [1] Fuzzy Lexicon Matcher : checks against 1,018 labeled Nepali words
-   [2] Random Forest Classifier : predicts severity from character patterns
+   [1] Fuzzy Lexicon Matcher: checks against 1,018 labeled Nepali words
+   [2] Random Forest Classifier: predicts severity from character patterns
    Final score = max(lexicon_score, classifier_score)
         ↓
 If max severity ≥ 3 → Warning shown inline
@@ -53,14 +53,25 @@ If max severity ≥ 3 → Warning shown inline
 
 ```
 BoliKawach/
-├── Boli_Kawach_EDA.ipynb           # Full EDA notebook
-├── 02_train_final_classifier.py    # Trains and saves the Random Forest model
-├── lexicon_matcher.py              # Fuzzy matching against the taboo lexicon
-├── hybrid_scorer.py                # Combines both signals into one score
-├── app.py                          # FastAPI server + Gradio UI
-├── requirements.txt                # Python dependencies
-├── nepali_hate_speech_cleaned.csv  # Cleaned dataset (1,018 entries)
-├── offensiveness_classifier.joblib # Trained model (saved)
+├── API/                                # Browser extension
+│   ├── icons/                          # Extension icons
+│   ├── background.js                   # Relays text to the API
+│   ├── facebook.js                     # Content script for Facebook
+│   ├── instagram.js                    # Content script for Instagram
+│   ├── youtube.js                      # Content script for YouTube
+│   ├── popup.html                      # Extension popup UI
+│   ├── popup.js                        # Popup logic
+│   ├── popup.css                       # Popup styling
+│   ├── logo.png                        # Extension logo
+│   └── manifest.json                   # Extension configuration
+├── Boli_Kawach_EDA.ipynb               # Full EDA notebook
+├── 02_train_final_classifier.py        # Trains and saves the Random Forest model
+├── lexicon_matcher.py                  # Fuzzy matching against the taboo lexicon
+├── hybrid_scorer.py                    # Combines both signals into one score
+├── app.py                              # FastAPI server + Gradio UI
+├── requirements.txt                    # Python dependencies
+├── nepali_hate_speech_cleaned.csv      # Cleaned dataset (1,018 entries)
+├── offensiveness_classifier.joblib     # Trained model (saved)
 └── README.md
 ```
 
@@ -86,9 +97,9 @@ The dataset contains Nepali and Romanized Nepali words/phrases labeled with:
 
 **Key EDA findings:**
 - `IsTaboo` is fully determined by `Offensiveness == 5` : dropped as a separate target
-- 78% of entries are single words : this is a **word-level lexicon**, not sentence-level data
-- 3 words (`dhoti`, `lando`, `puti`) have conflicting categories due to genuine polysemy : merged by taking max severity
-- `balatkar` (rape) was mislabeled as Offensiveness 1 : corrected to 5 before training
+- 78% of entries are single words: this is a **word-level lexicon**, not sentence-level data
+- 3 words (`dhoti`, `lando`, `puti`) have conflicting categories due to genuine polysemy: merged by taking max severity
+- `balatkar` (rape) was mislabeled as Offensiveness 1: corrected to 5 before training
 
 ---
 
@@ -139,7 +150,7 @@ token_score = max(lexicon_score, classifier_score)
 clf_score = raw_pred if confidence >= 0.5 else 0
 
 # bigrams checked against lexicon only
-# (classifier was trained on single words : bigram inputs are out-of-distribution)
+# (classifier was trained on single words: bigram inputs are out-of-distribution)
 
 # common English words skip the classifier entirely
 if token in COMMON_ENGLISH_WORDS:
@@ -183,15 +194,30 @@ Interactive docs: [https://bolikawach.onrender.com/docs](https://bolikawach.onre
 
 ## Browser Extension
 
-The extension was built by [@your-friends-github](https://github.com) as a companion to this project. It runs on Facebook, YouTube, and TikTok, scanning comments in real time and showing an inline warning banner when offensive content is detected.
+The extension was built by Shreyana Adhikari as a companion to this project. It runs on Facebook, Instagram, and YouTube — scanning comments in real time and showing an inline warning banner when offensive content is detected.
+
+Each platform has its own dedicated content script because Facebook, Instagram, and YouTube all use different HTML structures and comment box implementations.
 
 **Flow:**
+
 ```
-User types → content.js captures text (debounced 700ms)
+User types → platform content script captures text (debounced 700ms)
            → background.js sends POST to /check
            → API returns {flagged, max_score, trigger}
-           → warning.css styled banner shown if flagged
+           → inline warning banner shown if flagged
 ```
+
+**Extension files:**
+
+| File | Purpose |
+|---|---|
+| `manifest.json` | Extension config — permissions, matched sites, script declarations |
+| `background.js` | Service worker — relays text to the API, handles responses |
+| `facebook.js` | Content script for Facebook |
+| `instagram.js` | Content script for Instagram |
+| `youtube.js` | Content script for YouTube |
+| `popup.html/js/css` | The extension popup that appears when you click the icon |
+| `logo.png` + `icons/` | Extension branding |
 
 ---
 
