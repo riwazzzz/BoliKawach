@@ -290,4 +290,4 @@ Shreyana Adhikari
 
 ## License
 
-MIT: see [LICENSE](LICENSE)
+MIT: [LICENSE](LICENSE)
