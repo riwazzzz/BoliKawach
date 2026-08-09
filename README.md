@@ -1,4 +1,4 @@
-# BoliKawach 🛡️
+# BoliKawach 
 
 **A hybrid ML system that detects offensive Nepali & Romanized Nepali text using fuzzy lexicon matching + a Random Forest classifier, built to power a real-time browser extension warning before you post.**
 
@@ -124,9 +124,9 @@ Why char n-grams?
 
 **Random Forest won** on both metrics. It handles non-linear patterns in the feature space better than linear models, and its ensemble nature makes it more robust to label noise in the dataset.
 
-**Why Macro-F1?** Accuracy is misleading with class imbalance. Macro-F1 treats all 5 severity classes equally regardless of size : the rare classes matter as much as the common ones for a safety tool.
+**Why Macro-F1?** Accuracy is misleading with class imbalance. Macro-F1 treats all 5 severity classes equally regardless of size: the rare classes matter as much as the common ones for a safety tool.
 
-**Why MAE alongside F1?** Predicting severity 4 when truth is 5 is a much smaller mistake than predicting 1. MAE (Mean Absolute Error) captures this ordinal property : lower MAE means mistakes are at least nearby on the severity scale.
+**Why MAE alongside F1?** Predicting severity 4 when truth is 5 is a much smaller mistake than predicting 1. MAE (Mean Absolute Error) captures this ordinal property: lower MAE means mistakes are at least nearby on the severity scale.
 
 ### Fuzzy Lexicon Matching
 
@@ -194,7 +194,7 @@ Interactive docs: [https://bolikawach.onrender.com/docs](https://bolikawach.onre
 
 ## Browser Extension
 
-The extension was built by Shreyana Adhikari as a companion to this project. It runs on Facebook, Instagram, and YouTube — scanning comments in real time and showing an inline warning banner when offensive content is detected.
+The extension runs on Facebook, Instagram, and YouTube, scanning comments in real time and showing an inline warning banner when offensive content is detected.
 
 Each platform has its own dedicated content script because Facebook, Instagram, and YouTube all use different HTML structures and comment box implementations.
 
@@ -211,8 +211,8 @@ User types → platform content script captures text (debounced 700ms)
 
 | File | Purpose |
 |---|---|
-| `manifest.json` | Extension config — permissions, matched sites, script declarations |
-| `background.js` | Service worker — relays text to the API, handles responses |
+| `manifest.json` | Extension config: permissions, matched sites, script declarations |
+| `background.js` | Service worker: relays text to the API, handles responses |
 | `facebook.js` | Content script for Facebook |
 | `instagram.js` | Content script for Instagram |
 | `youtube.js` | Content script for YouTube |
