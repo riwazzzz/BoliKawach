@@ -121,7 +121,7 @@ class HybridScorer:
         self.classifier = joblib.load(CLASSIFIER_PATH)
 
     def _tokenize(self, text):
-        words = re.findall(r"[a-zA-Z\u0900-\u097F]+", text.lower())
+        words = re.findall(r"[a-zA-Z]+", text.lower())
         bigrams = [f"{words[i]} {words[i+1]}" for i in range(len(words) - 1)]
         return words, bigrams
 
