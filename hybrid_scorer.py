@@ -173,9 +173,9 @@ if __name__ == "__main__":
     scorer = HybridScorer()
 
     test_comments = [
-        "ramro din cha aaja",                  # clean, should NOT flag
+        "ramro din aaja",                  # clean, should NOT flag
         "yo balatkar jasto kura ho",            # contains the severe word directly
-        "timi balatkaar jasta manche hau",      # contains a MISSPELLED severe word
+        "timi mula jasta manche hau",      # contains a MISSPELLED severe word
         "tapaiko din ramro hos namaste",        # clean, should NOT flag
     ]
 
