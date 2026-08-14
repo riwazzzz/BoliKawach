@@ -282,7 +282,8 @@ This is a student research project, not a production moderation system.
 
 ## Team:
 
-Shreyana Adhikari
+
+Shreyana Adhikari  
 Riwaz Mahat
 
 ---
